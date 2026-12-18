@@ -102,6 +102,7 @@ tarjetaPerfil.appendChild(contenidoPerfil);
 resultado.appendChild(tarjetaPerfil);
 
             const lista = document.createElement("div");
+            lista.classList.add("galeria-publicaciones");
 
             const encabezado = document.createElement("h3");
             encabezado.textContent = "Últimas publicaciones";
