@@ -55,6 +55,22 @@ resultado.textContent = "";
 const tarjetaPerfil = document.createElement("div");
 tarjetaPerfil.classList.add("perfil-usuario");
 
+// PORTADA DEL PERFIL
+
+if (usuario.banner) {
+    const portada = document.createElement("img");
+    portada.src = `https://hydraulisc.net${usuario.banner}`;
+    portada.classList.add("portada-usuario");
+    portada.alt = "Portada de " + usuario.username;
+
+    tarjetaPerfil.appendChild(portada);
+}
+
+// CONTENIDO DEL PERFIL
+
+const contenidoPerfil = document.createElement("div");
+contenidoPerfil.classList.add("contenido-perfil");
+
 const avatar = document.createElement("img");
 avatar.src = `https://hydraulisc.net${usuario.pfp}`;
 avatar.classList.add("avatar-usuario");
@@ -79,9 +95,10 @@ datosPerfil.appendChild(nombre);
 datosPerfil.appendChild(identificador);
 datosPerfil.appendChild(biografia);
 
-tarjetaPerfil.appendChild(avatar);
-tarjetaPerfil.appendChild(datosPerfil);
+contenidoPerfil.appendChild(avatar);
+contenidoPerfil.appendChild(datosPerfil);
 
+tarjetaPerfil.appendChild(contenidoPerfil);
 resultado.appendChild(tarjetaPerfil);
 
             const lista = document.createElement("div");
