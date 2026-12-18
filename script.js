@@ -23,9 +23,20 @@ formulario.addEventListener("submit", function(event) {
             }
 
             if (!response.ok) {
-                throw new Error("Usuario no encontrado");
-            }
+                if (response.status === 400) {
+                throw new Error("El identificador no es válido.");
+                }
 
+                if (response.status === 404) {
+                throw new Error("No se ha encontrado ese usuario.");
+                }
+
+                if (response.status === 500) {
+                throw new Error("Hydraulisc tiene un problema en su servidor.");
+                }
+
+                 throw new Error("Error inesperado: " + response.status);
+             }
             return response.json();
         })
 
