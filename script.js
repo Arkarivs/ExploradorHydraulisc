@@ -58,6 +58,7 @@ formulario.addEventListener("submit", function(event) {
             data.posts.forEach(post => {
 
                 const tarjeta = document.createElement("div");
+                tarjeta.classList.add("publicacion");  
 
                 const titulo = document.createElement("h4");
                 titulo.textContent = post.title || "Publicación sin título";
@@ -69,6 +70,8 @@ formulario.addEventListener("submit", function(event) {
 
                 const enlace = document.createElement("img");
                 enlace.src = `https://hydraulisc.net/${post.url}`; //new URL(post.url, "https://hydraulisc.net");
+                enlace.classList.add("imagen-publicacion");
+                enlace.alt = "Imagen de la publicación";
 		tarjeta.appendChild(enlace);
 
                 lista.appendChild(tarjeta);
