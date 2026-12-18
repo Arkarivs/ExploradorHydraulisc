@@ -127,3 +127,16 @@ button:hover {
     margin: 12px auto;
     border-radius: 8px;
 }
+
+.enlace-original {
+    display: inline-block;
+    margin-top: 10px;
+    color: #a99bea;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.enlace-original:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}

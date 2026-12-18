@@ -67,13 +67,20 @@ formulario.addEventListener("submit", function(event) {
                 const fecha = document.createElement("p");
                 fecha.textContent = "Fecha: " + new Date(post.created_at).toLocaleString("es-ES");
                 tarjeta.appendChild(fecha);
-
+                
+                const contenedorEnlace = document.createElement("a");
+                contenedorEnlace.href = `https://hydraulisc.net/${post.url}`;
+                contenedorEnlace.target = "_blank";
+                contenedorEnlace.rel = "noopener noreferrer";
                 const enlace = document.createElement("img");
                 enlace.src = `https://hydraulisc.net/${post.url}`; //new URL(post.url, "https://hydraulisc.net");
                 enlace.classList.add("imagen-publicacion");
                 enlace.alt = "Imagen de la publicación";
-		tarjeta.appendChild(enlace);
+                tarjeta.appendChild(enlace);
 
+                contenedorEnlace.textContent = "Descargar archivo original";
+                contenedorEnlace.classList.add("enlace-original");
+                tarjeta.appendChild(contenedorEnlace);
                 lista.appendChild(tarjeta);
             });
 
@@ -85,3 +92,4 @@ formulario.addEventListener("submit", function(event) {
         });
 
 });
+
