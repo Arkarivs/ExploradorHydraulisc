@@ -4,7 +4,29 @@ console.log("Explorador Hydraulisc iniciado");
 const formulario = document.getElementById("searchForm");
 const campoUsuario = document.getElementById("userId");
 const resultado = document.getElementById("resultado");
+function comprobarRespuesta(response) {
+                                          if (response.status === 204) {
+        return null;
+    }
 
+    if (!response.ok) {
+        if (response.status === 400) {
+            throw new Error("El identificador no es válido.");
+        }
+
+        if (response.status === 404) {
+            throw new Error("No se ha encontrado ese usuario.");
+        }
+
+        if (response.status === 500) {
+            throw new Error("Hydraulisc tiene un problema en su servidor.");
+        }
+
+        throw new Error("Error inesperado: " + response.status);
+    }
+
+    return response.json();
+}
 formulario.addEventListener("submit", function(event) {
 
     event.preventDefault();
@@ -14,40 +36,53 @@ formulario.addEventListener("submit", function(event) {
     resultado.textContent = "Buscando usuario...";
 
     const url = `https://hydraulisc.net/api/${userId}/posts/5`;
+    const urlPerfil = `https://hydraulisc.net/api/${userId}`;
 
-    fetch(url)
-        .then(response => {
+    Promise.all([
+    fetch(url).then(comprobarRespuesta),
+    fetch(urlPerfil).then(comprobarRespuesta)
+    ])
+    .then(([data, perfil]) => {
 
-            if (response.status === 204) {
-                return null;
-            }
+    if (data === null) {
+    data = { posts: [] };
+    }
 
-            if (!response.ok) {
-                if (response.status === 400) {
-                throw new Error("El identificador no es válido.");
-                }
+const usuario = perfil.user;
 
-                if (response.status === 404) {
-                throw new Error("No se ha encontrado ese usuario.");
-                }
+resultado.textContent = "";
 
-                if (response.status === 500) {
-                throw new Error("Hydraulisc tiene un problema en su servidor.");
-                }
+const tarjetaPerfil = document.createElement("div");
+tarjetaPerfil.classList.add("perfil-usuario");
 
-                 throw new Error("Error inesperado: " + response.status);
-             }
-            return response.json();
-        })
+const avatar = document.createElement("img");
+avatar.src = `https://hydraulisc.net${usuario.pfp}`;
+avatar.classList.add("avatar-usuario");
+avatar.alt = "Avatar de " + usuario.username;
 
-        .then(data => {
+const datosPerfil = document.createElement("div");
+datosPerfil.classList.add("datos-perfil");
 
-            if (data === null) {
-                resultado.textContent = "No hay publicaciones.";
-                return;
-            }
+const nombre = document.createElement("h2");
+nombre.classList.add("nombre-usuario");
+nombre.textContent = usuario.username;
 
-            resultado.textContent = "Usuario encontrado: " + data.user.username;
+const identificador = document.createElement("p");
+identificador.classList.add("identificador-usuario");
+identificador.textContent = "#" + usuario.discriminator + " · ID: " + usuario.id;
+
+const biografia = document.createElement("p");
+biografia.classList.add("biografia-usuario");
+biografia.textContent = usuario.biography || "Este usuario no tiene biografía.";
+
+datosPerfil.appendChild(nombre);
+datosPerfil.appendChild(identificador);
+datosPerfil.appendChild(biografia);
+
+tarjetaPerfil.appendChild(avatar);
+tarjetaPerfil.appendChild(datosPerfil);
+
+resultado.appendChild(tarjetaPerfil);
 
             const lista = document.createElement("div");
 

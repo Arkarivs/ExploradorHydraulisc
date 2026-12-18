@@ -140,3 +140,48 @@ button:hover {
     color: #ffffff;
     text-decoration: underline;
 }
+
+/* FICHA DEL PERFIL */
+
+.perfil-usuario {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+    background: #202023;
+    border: 1px solid #444;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 20px 0;
+}
+
+.avatar-usuario {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.datos-perfil {
+    min-width: 0;
+    text-align: left;
+}
+
+.nombre-usuario {
+    margin: 0 0 6px;
+    color: #ffffff;
+    font-size: 1.2rem;
+}
+
+.identificador-usuario {
+    margin: 0 0 8px;
+    color: #a99bea;
+}
+
+.biografia-usuario {
+    margin: 0;
+    color: #cccccc;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
