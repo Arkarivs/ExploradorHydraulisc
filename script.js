@@ -33,14 +33,29 @@ formulario.addEventListener("submit", function(event) {
 
     const userId = campoUsuario.value;
 
-    resultado.textContent = "Buscando usuario...";
+    const indicador = document.createElement("div");
+    indicador.classList.add("indicador-carga");
 
+    const logo = document.createElement("img");
+    logo.src = "logo-hydraulisc.png";
+    logo.alt = "Hydraulisc";
+    logo.classList.add("logo-carga");
+
+    const mensaje = document.createElement("p");
+    mensaje.textContent = "Buscando usuario...";
+
+    indicador.appendChild(mensaje);
+    indicador.appendChild(logo);
+
+    resultado.replaceChildren(indicador);
+    const esperaMinima = new Promise(resolve => setTimeout(resolve, 1000));
     const url = `https://hydraulisc.net/api/${userId}/posts/5`;
     const urlPerfil = `https://hydraulisc.net/api/${userId}`;
 
     Promise.all([
     fetch(url).then(comprobarRespuesta),
-    fetch(urlPerfil).then(comprobarRespuesta)
+    fetch(urlPerfil).then(comprobarRespuesta),
+    esperaMinima
     ])
     .then(([data, perfil]) => {
 

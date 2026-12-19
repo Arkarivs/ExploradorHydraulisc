@@ -241,3 +241,58 @@ button:hover {
 .galeria-publicaciones > h3 {
     grid-column: 1 / -1;
 }
+
+/* INDICADOR DE CARGA */
+
+.indicador-carga {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.indicador-carga p {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+.logo-carga {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* INDICADOR FINAL HYDRAULISC */
+.indicador-carga {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.logo-carga {
+    width: 22px !important;
+    height: 22px !important;
+    display: block;
+    object-fit: contain;
+    flex-shrink: 0;
+    transform-origin: center;
+    animation: girar-logo-hydraulisc 0.8s linear infinite !important;
+}
+
+.indicador-carga p {
+    margin: 0;
+}
+
+@keyframes girar-logo-hydraulisc {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
