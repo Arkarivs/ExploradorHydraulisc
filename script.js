@@ -105,7 +105,9 @@ resultado.appendChild(tarjetaPerfil);
             lista.classList.add("galeria-publicaciones");
 
             const encabezado = document.createElement("h3");
-            encabezado.textContent = "Últimas publicaciones";
+            encabezado.textContent = data.posts.length === 0
+                ? "Este usuario todavía no tiene publicaciones."
+                : "Últimas publicaciones";
             lista.appendChild(encabezado);
 
             data.posts.forEach(post => {
