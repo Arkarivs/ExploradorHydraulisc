@@ -31,7 +31,13 @@ formulario.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    const userId = campoUsuario.value;
+    const userId = campoUsuario.value.trim();
+
+    if (userId === "") {
+        resultado.textContent = "Introduce un identificador de usuario.";
+        campoUsuario.focus();
+        return;
+    }
 
     const indicador = document.createElement("div");
     indicador.classList.add("indicador-carga");
