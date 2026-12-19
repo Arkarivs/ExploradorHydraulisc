@@ -59,6 +59,10 @@ tarjetaPerfil.classList.add("perfil-usuario");
 
 if (usuario.banner) {
     const portada = document.createElement("img");
+    portada.addEventListener("error", function() {
+        portada.remove();
+    });
+
     portada.src = `https://hydraulisc.net${usuario.banner}`;
     portada.classList.add("portada-usuario");
     portada.alt = "Portada de " + usuario.username;
@@ -72,6 +76,10 @@ const contenidoPerfil = document.createElement("div");
 contenidoPerfil.classList.add("contenido-perfil");
 
 const avatar = document.createElement("img");
+avatar.addEventListener("error", function() {
+    avatar.remove();
+});
+
 avatar.src = `https://hydraulisc.net${usuario.pfp}`;
 avatar.classList.add("avatar-usuario");
 avatar.alt = "Avatar de " + usuario.username;
@@ -128,6 +136,12 @@ resultado.appendChild(tarjetaPerfil);
                 contenedorEnlace.target = "_blank";
                 contenedorEnlace.rel = "noopener noreferrer";
                 const enlace = document.createElement("img");
+                enlace.addEventListener("error", function() {
+                     const aviso = document.createElement("p");
+                     aviso.textContent = "Imagen no disponible.";
+                     enlace.replaceWith(aviso);
+                });
+
                 enlace.src = `https://hydraulisc.net/${post.url}`; //new URL(post.url, "https://hydraulisc.net");
                 enlace.classList.add("imagen-publicacion");
                 enlace.alt = "Imagen de la publicación";
