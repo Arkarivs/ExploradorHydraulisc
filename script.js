@@ -178,6 +178,12 @@ resultado.appendChild(tarjetaPerfil);
         })
 
         .catch(error => {
+
+            if (error instanceof TypeError) {
+                resultado.textContent = "No se pudo conectar con Hydraulisc. Comprueba tu conexión e inténtalo de nuevo.";
+                return;
+            }
+
             resultado.textContent = "Error: " + error.message;
         });
 
