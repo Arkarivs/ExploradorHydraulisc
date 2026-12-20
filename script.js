@@ -27,18 +27,7 @@ function comprobarRespuesta(response) {
 
     return response.json();
 }
-formulario.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const userId = campoUsuario.value.trim();
-
-    if (userId === "") {
-        resultado.textContent = "Introduce un identificador de usuario.";
-        campoUsuario.focus();
-        return;
-    }
-
+function mostrarCarga() {
     const indicador = document.createElement("div");
     indicador.classList.add("indicador-carga");
 
@@ -54,6 +43,55 @@ formulario.addEventListener("submit", function(event) {
     indicador.appendChild(logo);
 
     resultado.replaceChildren(indicador);
+}
+function crearPublicacion(post) {
+    const tarjeta = document.createElement("div");
+    tarjeta.classList.add("publicacion");
+
+    const titulo = document.createElement("h4");
+    titulo.textContent = post.title || "Publicación sin título";
+    tarjeta.appendChild(titulo);
+
+    const fecha = document.createElement("p");
+    fecha.textContent = "Fecha: " + new Date(post.created_at).toLocaleString("es-ES");
+    tarjeta.appendChild(fecha);
+
+    const contenedorEnlace = document.createElement("a");
+    contenedorEnlace.href = `https://hydraulisc.net/${post.url}`;
+    contenedorEnlace.target = "_blank";
+    contenedorEnlace.rel = "noopener noreferrer";
+
+    const enlace = document.createElement("img");
+    enlace.addEventListener("error", function() {
+        const aviso = document.createElement("p");
+        aviso.textContent = "Imagen no disponible.";
+        enlace.replaceWith(aviso);
+    });
+
+    enlace.src = `https://hydraulisc.net/${post.url}`; //new URL(post.url, "https://hydraulisc.net");
+    enlace.classList.add("imagen-publicacion");
+    enlace.alt = "Imagen de la publicación";
+    tarjeta.appendChild(enlace);
+
+    contenedorEnlace.textContent = "Descargar archivo original";
+    contenedorEnlace.classList.add("enlace-original");
+    tarjeta.appendChild(contenedorEnlace);
+
+    return tarjeta;
+}
+formulario.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const userId = campoUsuario.value.trim();
+
+    if (userId === "") {
+        resultado.textContent = "Introduce un identificador de usuario.";
+        campoUsuario.focus();
+        return;
+    }
+
+    mostrarCarga();
     const esperaMinima = new Promise(resolve => setTimeout(resolve, 1000));
     const url = `https://hydraulisc.net/api/${userId}/posts/5`;
     const urlPerfil = `https://hydraulisc.net/api/${userId}`;
@@ -67,6 +105,7 @@ formulario.addEventListener("submit", function(event) {
 
     if (data === null) {
     data = { posts: [] };
+
     }
 
 const usuario = perfil.user;
@@ -140,40 +179,8 @@ resultado.appendChild(tarjetaPerfil);
             lista.appendChild(encabezado);
 
             data.posts.forEach(post => {
-
-                const tarjeta = document.createElement("div");
-                tarjeta.classList.add("publicacion");  
-
-                const titulo = document.createElement("h4");
-                titulo.textContent = post.title || "Publicación sin título";
-                tarjeta.appendChild(titulo);
-
-                const fecha = document.createElement("p");
-                fecha.textContent = "Fecha: " + new Date(post.created_at).toLocaleString("es-ES");
-                tarjeta.appendChild(fecha);
-                
-                const contenedorEnlace = document.createElement("a");
-                contenedorEnlace.href = `https://hydraulisc.net/${post.url}`;
-                contenedorEnlace.target = "_blank";
-                contenedorEnlace.rel = "noopener noreferrer";
-                const enlace = document.createElement("img");
-                enlace.addEventListener("error", function() {
-                     const aviso = document.createElement("p");
-                     aviso.textContent = "Imagen no disponible.";
-                     enlace.replaceWith(aviso);
-                });
-
-                enlace.src = `https://hydraulisc.net/${post.url}`; //new URL(post.url, "https://hydraulisc.net");
-                enlace.classList.add("imagen-publicacion");
-                enlace.alt = "Imagen de la publicación";
-                tarjeta.appendChild(enlace);
-
-                contenedorEnlace.textContent = "Descargar archivo original";
-                contenedorEnlace.classList.add("enlace-original");
-                tarjeta.appendChild(contenedorEnlace);
-                lista.appendChild(tarjeta);
+                lista.appendChild(crearPublicacion(post));
             });
-
             resultado.appendChild(lista);
         })
 
